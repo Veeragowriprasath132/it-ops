@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Ops Performance Insights - Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="rag.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <div class="logo-icon">🚀</div>
+                <div class="logo-text">
+                    <h2>IT-Ops</h2>
+                    <p>Performance Hub</p>
+                </div>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a class="nav-item active" data-tab="dashboard" href="#">
+                <span class="nav-icon">📊</span>
+                <span class="nav-label">Dashboard</span>
+                <span class="nav-badge"></span>
+            </a>
+            <a class="nav-item" data-tab="tickets" href="#">
+                <span class="nav-icon">🎟️</span>
+                <span class="nav-label">Tickets</span>
+                <span class="nav-badge">10</span>
+            </a>
+            <a class="nav-item" data-tab="analytics" href="#">
+                <span class="nav-icon">📈</span>
+                <span class="nav-label">Analytics</span>
+                <span class="nav-badge"></span>
+            </a>
+            <a class="nav-item" data-tab="teams" href="#">
+                <span class="nav-icon">👥</span>
+                <span class="nav-label">Teams</span>
+                <span class="nav-badge">4</span>
+            </a>
+            <a class="nav-item" data-tab="reports" href="#">
+                <span class="nav-icon">📋</span>
+                <span class="nav-label">Reports</span>
+                <span class="nav-badge">6</span>
+            </a>
+            <a class="nav-item" data-tab="rag" href="#">
+                <span class="nav-icon">🤖</span>
+                <span class="nav-label">AI Assistant</span>
+                <span class="nav-badge"></span>
+            </a>
+            <a class="nav-item" data-tab="settings" href="#">
+                <span class="nav-icon">⚙️</span>
+                <span class="nav-label">Settings</span>
+                <span class="nav-badge"></span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="sync-status">
+                <span class="status-dot"></span>
+                <div class="status-info">
+                    <p>Sync Status</p>
+                    <p id="sync-time">Just now</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <h1 id="page-title">Dashboard</h1>
+                <p id="page-subtitle">Real-time IT Operations Performance Monitoring</p>
+            </div>
+            <div class="header-actions">
+                <button class="btn-icon" title="Refresh Data" onclick="refreshData()">🔄</button>
+                <button class="btn-icon" title="Notifications" onclick="toggleNotifications()">🔔<span class="notification-badge">3</span></button>
+                <button class="btn-icon" title="User Menu" onclick="openUserMenu()">👤</button>
+            </div>
+        </header>
+
+        <!-- Content Container -->
+        <div class="content-wrapper">
+
+            <!-- Dashboard Tab -->
+            <section id="dashboard" class="tab-content active">
+                <!-- KPI Cards -->
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <h3>Total Tickets</h3>
+                            <span class="kpi-icon">📊</span>
+                        </div>
+                        <div class="kpi-value-section">
+                            <p class="kpi-value" id="total-tickets">69</p>
+                            <p class="kpi-unit">Active & Resolved</p>
+                        </div>
+                        <div class="kpi-footer">
+                            <span class="kpi-change positive">↑ 12% from last week</span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <h3>SLA Compliance</h3>
+                            <span class="kpi-icon">✅</span>
+                        </div>
+                        <div class="kpi-value-section">
+                            <p class="kpi-value" id="sla-rate">82%</p>
+                            <p class="kpi-unit">Met SLA Goals</p>
+                        </div>
+                        <div class="kpi-footer">
+                            <span class="kpi-change positive">↑ 2% improvement</span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <h3>Avg Resolution Time</h3>
+                            <span class="kpi-icon">⏱️</span>
+                        </div>
+                        <div class="kpi-value-section">
+                            <p class="kpi-value" id="avg-resolution">12.5 hrs</p>
+                            <p class="kpi-unit">Mean Time to Resolve</p>
+                        </div>
+                        <div class="kpi-footer">
+                            <span class="kpi-change positive">↓ 1.5h faster</span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <h3>Team Efficiency</h3>
+                            <span class="kpi-icon">🚀</span>
+                        </div>
+                        <div class="kpi-value-section">
+                            <p class="kpi-value">87%</p>
+                            <p class="kpi-unit">Overall Productivity</p>
+                        </div>
+                        <div class="kpi-footer">
+                            <span class="kpi-change positive">↑ 5% increase</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <h3>SLA Performance by Priority</h3>
+                        <canvas id="sla-chart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Workload Distribution</h3>
+                        <canvas id="workload-chart"></canvas>
+                    </div>
+                </div>
+
+                <!-- AI Insights -->
+                <div class="insights-section">
+                    <h2>🤖 AI-Powered Insights</h2>
+                    <div class="insight-box">
+                        <p id="insight-text">Performance is strong with 82% SLA compliance. Backend team leads with fastest resolution times. 3 critical tickets need immediate attention.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tickets Tab -->
+            <section id="tickets" class="tab-content">
+                <div class="tickets-section">
+                    <div class="section-header">
+                        <h2>Ticket Management</h2>
+                        <button class="btn-primary" onclick="createTicket()">+ New Ticket</button>
+                    </div>
+
+                    <!-- Filters and Search -->
+                    <div class="filters-bar">
+                        <input type="text" class="search-input" placeholder="🔍 Search by ID or title..." id="ticket-search" onkeyup="searchTickets(this.value)">
+                        <select class="filter-select" id="ticket-status-filter" onchange="filterTickets('status', this.value)">
+                            <option value="">All Status</option>
+                            <option value="Open">Open</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Resolved">Resolved</option>
+                        </select>
+                        <select class="filter-select" id="ticket-priority-filter" onchange="filterTickets('priority', this.value)">
+                            <option value="">All Priority</option>
+                            <option value="Critical">Critical</option>
+                            <option value="High">High</option>
+                            <option value="Medium">Medium</option>
+                            <option value="Low">Low</option>
+                        </select>
+                        <select class="filter-select" id="ticket-team-filter" onchange="filterTickets('team', this.value)">
+                            <option value="">All Teams</option>
+                            <option value="Backend">Backend</option>
+                            <option value="Frontend">Frontend</option>
+                            <option value="DevOps">DevOps</option>
+                            <option value="QA">QA</option>
+                        </select>
+                    </div>
+
+                    <!-- Tickets Table -->
+                    <div class="table-container">
+                        <table class="tickets-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Title</th>
+                                    <th>Priority</th>
+                                    <th>Status</th>
+                                    <th>Team</th>
+                                    <th>Assigned To</th>
+                                    <th>Created</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tickets-list">
+                                <tr><td colspan="8" style="text-align:center; padding:20px;">Loading tickets...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Analytics Tab -->
+            <section id="analytics" class="tab-content">
+                <div class="analytics-section">
+                    <h2>Performance Analytics</h2>
+
+                    <!-- Key Metrics -->
+                    <div class="metrics-overview">
+                        <div class="metric-item">
+                            <span class="metric-label">Avg Resolution Time</span>
+                            <p class="metric-value" id="metric-res-time">12.5 hrs</p>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">SLA Compliance Rate</span>
+                            <p class="metric-value" id="metric-sla-comp">82%</p>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">First Response Time</span>
+                            <p class="metric-value" id="metric-frt">45 min</p>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">Critical Issues</span>
+                            <p class="metric-value">3</p>
+                        </div>
+                    </div>
+
+                    <!-- Charts Grid -->
+                    <div class="charts-grid">
+                        <div class="chart-card">
+                            <h3>Ticket Resolution Trend</h3>
+                            <canvas id="trend-chart"></canvas>
+                        </div>
+                        <div class="chart-card">
+                            <h3>Issue Category Breakdown</h3>
+                            <canvas id="category-chart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="charts-grid">
+                        <div class="chart-card">
+                            <h3>SLA Metrics Dashboard</h3>
+                            <canvas id="sla-metrics-chart"></canvas>
+                        </div>
+                        <div class="chart-card">
+                            <h3>Team Resolution Performance</h3>
+                            <canvas id="team-chart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Detailed Metrics Table -->
+                    <div class="metrics-table">
+                        <h3>Detailed Performance Metrics</h3>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Metric</th>
+                                    <th>Current Value</th>
+                                    <th>Target Value</th>
+                                    <th>Status</th>
+                                    <th>Trend</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Average Resolution Time</td>
+                                    <td>12.5 hrs</td>
+                                    <td>24 hrs</td>
+                                    <td><span class="badge badge-green">✓ On Track</span></td>
+                                    <td><span class="trend-down">↓ 10%</span></td>
+                                </tr>
+                                <tr>
+                                    <td>SLA Compliance Rate</td>
+                                    <td>82%</td>
+                                    <td>95%</td>
+                                    <td><span class="badge badge-yellow">⚠ Warning</span></td>
+                                    <td><span class="trend-up">↑ 5%</span></td>
+                                </tr>
+                                <tr>
+                                    <td>First Response Time</td>
+                                    <td>45 min</td>
+                                    <td>2 hrs</td>
+                                    <td><span class="badge badge-green">✓ On Track</span></td>
+                                    <td><span class="trend-down">↓ 15%</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Critical Issue Resolution</td>
+                                    <td>3</td>
+                                    <td>0</td>
+                                    <td><span class="badge badge-red">✗ Action Needed</span></td>
+                                    <td><span class="trend-up">↑ Urgent</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Customer Satisfaction</td>
+                                    <td>4.2/5</td>
+                                    <td>4.5/5</td>
+                                    <td><span class="badge badge-yellow">⚠ Warning</span></td>
+                                    <td><span class="trend-up">↑ 8%</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Teams Tab -->
+            <section id="teams" class="tab-content">
+                <div class="teams-section">
+                    <h2>Team Management & Performance</h2>
+                    <div class="teams-grid">
+                        <!-- Backend Team -->
+                        <div class="team-card">
+                            <div class="team-header">
+                                <h3>Backend Team</h3>
+                                <span class="team-badge">4 members</span>
+                            </div>
+                            <div class="team-stats-grid">
+                                <div class="stat-box">
+                                    <span class="stat-label">Tickets</span>
+                                    <span class="stat-value">24</span>
+                                </div>
+                                <div class="stat-box">
+                                    <span class="stat-label">Resolved</span>
+                                    <span class="stat-value">20</span>
+                                </div>
+                                <div class="stat-box">
+                                    <span class="stat-label">Avg Time</span>
+                                    <span class="stat-value">12h</span>
+                                </div>
+                                <div class="stat-box">
+                                    <span class="stat-label">Success</span>
+                                    <span class="stat-value">83%</span>
+                                </div>
+                            </div>
+                            <div class="team-members">
+                                <h4>Members:</h4>
+                                <ul>
+                                    <li>👤 John Dev</li>
+                                    <li>👤 Charlie Backend</li>
+                                    <li>👤 Frank Backend</li>
+                                    <li>👤 Henry Backend</li>
+                                </ul>
+                            </div>
+                            <div class="team-actions">
+                                <button class="btn-primary" onclick="viewTeamMembers('Backend Team')">👥 View All Members</button>
+                                <button class="btn-secondary" onclick="viewTeamDetail('Backend Team')">📋 Team Details</button>
+                            </div>
+                        </div>
+
+                        <!-- Frontend Team -->
+                        <div class="team-card">
+                            <div class="team-header">
+                                <h3>Frontend Team</h3>
+                                <span class="team-badge">2 members</span>
+                            </div>
+                            <div class="team-stats-grid">
+                                <div class="stat-box">
+                                    <span class="stat-label">Tickets</span>
+                                    <span class="stat-value">18</span>
+                                </div>
+                                <div class="stat-box">
+                                    <span class="stat-label">Resolved</span>
+                                    <span class="stat-value">14</span>
+                                </div>
+                                <div class="stat-box">
+                                    <span class="stat-label">Avg Time</span>
+                                    <span class="stat-value">10h</span>
+                                </div>
+                                <div class="stat-box">
+                                    <span class="stat-label">Success</span>
+                                    <span class="stat-value">78%</span>
+                                </div>
+                            </div>
+                            <div class="team-members">
+                                <h4>Members:</h4>
+                                <ul>
+                                    <li>👤 Bob Frontend</li>
+                                    <li>👤 Diana Frontend</li>
+                                </ul>
+                            </div>
+                            <div class="team-actions">
+                                <button class="btn-primary" onclick="viewTeamMembers('Frontend Team')">👥 View All Members</button>
+                                <button class="btn-secondary" onclick="viewTeamDetail('Frontend Team')">📋 Team Details</button>
+                            </div>
+                        </div>
+
+                        <!-- DevOps Team -->
+                        <div class="team-card">
+                            <div class="team-header">
+                                <h3>DevOps Team</h3>
+                                <span class="team-badge">2 members</span>
+                            </div>
+                            <div class="team-stats-grid">
+                                <div class="stat-box">
+                                    <span class="stat-label">Tickets</span>
+                                    <span class="stat-value">15</span>
+                                </div>
+                                <div class="stat-box">
+                                    <span class="stat-label">Resolved</span>
+                                    <span class="stat-value">12</span>
+                                </div>
+                                <div class="stat-box">
+                                    <span class="stat-label">Avg Time</span>
+                                    <span class="stat-value">8h</span>
+                                </div>
+                                <div class="stat-box">
+                                    <span class="stat-label">Success</span>
+                                    <span class="stat-value">80%</span>
+                                </div>
+                            </div>
+                            <div class="team-members">
+                                <h4>Members:</h4>
+                                <ul>
+                                    <li>👤 Jane DevOps</li>
+                                    <li>👤 Eve DevOps</li>
+                                </ul>
+                            </div>
+                            <div class="team-actions">
+                                <button class="btn-primary" onclick="viewTeamMembers('DevOps Team')">👥 View All Members</button>
+                                <button class="btn-secondary" onclick="viewTeamDetail('DevOps Team')">📋 Team Details</button>
+                            </div>
+                        </div>
+
+                        <!-- QA Team -->
+                        <div class="team-card">
+                            <div class="team-header">
+                                <h3>QA Team</h3>
+                                <span class="team-badge">2 members</span>
+                            </div>
+                            <div class="team-stats-grid">
+                                <div class="stat-box">
+                                    <span class="stat-label">Tickets</span>
+                                    <span class="stat-value">12</span>
+                                </div>
+                                <div class="stat-box">
+                                    <span class="stat-label">Resolved</span>
+                                    <span class="stat-value">10</span>
+                                </div>
+                                <div class="stat-box">
+                                    <span class="stat-label">Avg Time</span>
+                                    <span class="stat-value">9h</span>
+                                </div>
+                                <div class="stat-box">
+                                    <span class="stat-label">Success</span>
+                                    <span class="stat-value">83%</span>
+                                </div>
+                            </div>
+                            <div class="team-members">
+                                <h4>Members:</h4>
+                                <ul>
+                                    <li>👤 Alice QA</li>
+                                    <li>👤 Grace QA</li>
+                                </ul>
+                            </div>
+                            <div class="team-actions">
+                                <button class="btn-primary" onclick="viewTeamMembers('QA Team')">👥 View All Members</button>
+                                <button class="btn-secondary" onclick="viewTeamDetail('QA Team')">📋 Team Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Reports Tab -->
+            <section id="reports" class="tab-content">
+                <div class="reports-section">
+                    <h2>Reports & Exports</h2>
+
+                    <!-- Report Templates -->
+                    <div class="reports-grid">
+                        <div class="report-card">
+                            <div class="report-icon">📅</div>
+                            <h3>Weekly Report</h3>
+                            <p>Summary of tickets and SLA metrics for the current week</p>
+                            <button class="btn-primary" onclick="generateReport('weekly')">Generate</button>
+                        </div>
+                        <div class="report-card">
+                            <div class="report-icon">📊</div>
+                            <h3>Monthly Report</h3>
+                            <p>Comprehensive analysis with trends and forecasts</p>
+                            <button class="btn-primary" onclick="generateReport('monthly')">Generate</button>
+                        </div>
+                        <div class="report-card">
+                            <div class="report-icon">👥</div>
+                            <h3>Team Performance</h3>
+                            <p>Individual and team productivity metrics</p>
+                            <button class="btn-primary" onclick="generateReport('team')">Generate</button>
+                        </div>
+                        <div class="report-card">
+                            <div class="report-icon">📈</div>
+                            <h3>Trend Analysis</h3>
+                            <p>Year-over-year comparison and insights</p>
+                            <button class="btn-primary" onclick="generateReport('trend')">Generate</button>
+                        </div>
+                        <div class="report-card">
+                            <div class="report-icon">⚠️</div>
+                            <h3>SLA Compliance</h3>
+                            <p>Detailed SLA metrics and compliance status</p>
+                            <button class="btn-primary" onclick="generateReport('sla')">Generate</button>
+                        </div>
+                        <div class="report-card">
+                            <div class="report-icon">🚨</div>
+                            <h3>Incident Report</h3>
+                            <p>Critical issues and incident logs</p>
+                            <button class="btn-primary" onclick="generateReport('incident')">Generate</button>
+                        </div>
+                    </div>
+
+                    <!-- Recent Reports -->
+                    <div class="recent-reports">
+                        <h3>Recent Generated Reports</h3>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Report Name</th>
+                                        <th>Type</th>
+                                        <th>Generated</th>
+                                        <th>Format</th>
+                                        <th>Size</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="reports-table">
+                                    <tr>
+                                        <td><strong>Weekly Report - Mar 18-24</strong></td>
+                                        <td>Weekly</td>
+                                        <td>2026-03-24</td>
+                                        <td>PDF</td>
+                                        <td>2.3 MB</td>
+                                        <td><button class="btn-link" onclick="downloadReport('Weekly Report - Mar 18-24')">⬇️ Download</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Monthly Report - February</strong></td>
+                                        <td>Monthly</td>
+                                        <td>2026-03-01</td>
+                                        <td>PDF</td>
+                                        <td>5.1 MB</td>
+                                        <td><button class="btn-link" onclick="downloadReport('Monthly Report - February')">⬇️ Download</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Team Performance - March</strong></td>
+                                        <td>Team</td>
+                                        <td>2026-03-15</td>
+                                        <td>Excel</td>
+                                        <td>1.8 MB</td>
+                                        <td><button class="btn-link" onclick="downloadReport('Team Performance - March')">⬇️ Download</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Trend Analysis - Q1 2026</strong></td>
+                                        <td>Trend</td>
+                                        <td>2026-03-10</td>
+                                        <td>PDF</td>
+                                        <td>3.5 MB</td>
+                                        <td><button class="btn-link" onclick="downloadReport('Trend Analysis - Q1 2026')">⬇️ Download</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>SLA Compliance Report</strong></td>
+                                        <td>SLA</td>
+                                        <td>2026-03-20</td>
+                                        <td>PDF</td>
+                                        <td>2.1 MB</td>
+                                        <td><button class="btn-link" onclick="downloadReport('SLA Compliance Report')">⬇️ Download</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Incident Summary - March</strong></td>
+                                        <td>Incident</td>
+                                        <td>2026-03-18</td>
+                                        <td>Excel</td>
+                                        <td>0.9 MB</td>
+                                        <td><button class="btn-link" onclick="downloadReport('Incident Summary - March')">⬇️ Download</button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- RAG AI Assistant Tab -->
+            <section id="rag" class="tab-content">
+                <div class="rag-container">
+                    <div class="rag-chat-area">
+                        <!-- Chat Messages Display -->
+                        <div id="ragChatMessages" class="rag-messages">
+                            <div class="rag-message system">
+                                <div class="message-content">
+                                    <p>👋 Welcome to AI Assistant! I can help you:</p>
+                                    <ul>
+                                        <li>Answer questions about uploaded documents</li>
+                                        <li>Search through IT operations data</li>
+                                        <li>Find tickets and performance insights</li>
+                                        <li>Summarize complex information</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Input Area -->
+                        <div class="rag-input-area">
+                            <textarea id="ragQuestion" class="rag-input" placeholder="Ask your question here... e.g., 'What are the critical issues this week?'"></textarea>
+                            <button id="ragSendBtn" class="btn-primary" onclick="sendRagQuery()">Send</button>
+                        </div>
+                    </div>
+
+                    <!-- Document Management Sidebar -->
+                    <div class="rag-sidebar">
+                        <div class="sidebar-section">
+                            <h3>📄 Documents</h3>
+                            <div class="upload-area" ondrop="handleDocumentDrop(event)" ondragover="event.preventDefault()" ondragleave="event.preventDefault()">
+                                <div class="upload-content">
+                                    <p>📁 Drop documents here</p>
+                                    <p style="font-size:12px;color:#999;">or</p>
+                                    <input type="file" id="documentInput" multiple accept=".pdf,.txt,.json" onchange="handleDocumentUpload(event)" style="display:none;">
+                                    <button class="btn-secondary" onclick="document.getElementById('documentInput').click()">Choose Files</button>
+                                </div>
+                            </div>
+                            <p style="font-size:12px;color:#999;text-align:center;">Supported: PDF, TXT, JSON</p>
+                        </div>
+
+                        <div class="sidebar-section">
+                            <h3>📚 Knowledge Base</h3>
+                            <div id="documentsList" class="documents-list">
+                                <p style="text-align:center;color:#999;">No documents uploaded</p>
+                            </div>
+                        </div>
+
+                        <div class="sidebar-section">
+                            <h3>📊 Statistics</h3>
+                            <div id="ragStats" class="rag-stats">
+                                <div class="stat-item">
+                                    <span class="stat-label">Documents:</span>
+                                    <span class="stat-value" id="statDocs">0</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Chunks:</span>
+                                    <span class="stat-value" id="statChunks">0</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Queries:</span>
+                                    <span class="stat-value" id="statQueries">0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Tab -->
+            <section id="settings" class="tab-content">
+                <div class="settings-section">
+                    <h2>Settings & Configuration</h2>
+
+                    <div class="settings-grid">
+                        <!-- General Settings -->
+                        <div class="settings-card">
+                            <h3>⚙️ General Settings</h3>
+                            <div class="setting-item">
+                                <label>Auto-refresh Interval (seconds)</label>
+                                <input type="number" value="30" class="input-field" id="refresh-interval">
+                            </div>
+                            <div class="setting-item">
+                                <label>Time Zone</label>
+                                <select class="input-field" id="timezone-select">
+                                    <option>UTC</option>
+                                    <option selected>Eastern Time (ET)</option>
+                                    <option>Central Time (CT)</option>
+                                    <option>Mountain Time (MT)</option>
+                                    <option>Pacific Time (PT)</option>
+                                </select>
+                            </div>
+                            <div class="setting-item">
+                                <label>
+                                    <input type="checkbox" checked id="notification-enable"> Enable Notifications
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <label>
+                                    <input type="checkbox" checked id="dark-mode"> Dark Mode
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Data Sources -->
+                        <div class="settings-card">
+                            <h3>🔗 Data Sources</h3>
+                            <div class="setting-item">
+                                <div class="source-status">
+                                    <span>Jira Integration</span>
+                                    <span class="status-badge badge-green">✓ Connected</span>
+                                </div>
+                            </div>
+                            <div class="setting-item">
+                                <div class="source-status">
+                                    <span>ServiceNow Integration</span>
+                                    <span class="status-badge badge-green">✓ Connected</span>
+                                </div>
+                            </div>
+                            <div class="setting-item">
+                                <div class="source-status">
+                                    <span>GitHub Integration</span>
+                                    <span class="status-badge badge-yellow">⚠ Pending</span>
+                                </div>
+                            </div>
+                            <div class="setting-item">
+                                <div class="source-status">
+                                    <span>Slack Integration</span>
+                                    <span class="status-badge badge-green">✓ Connected</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Alert Thresholds -->
+                        <div class="settings-card">
+                            <h3>🚨 Alert Thresholds</h3>
+                            <div class="setting-item">
+                                <label>SLA Warning Threshold (%)</label>
+                                <input type="number" value="85" class="input-field" id="sla-warning">
+                            </div>
+                            <div class="setting-item">
+                                <label>Critical Alert Threshold (%)</label>
+                                <input type="number" value="70" class="input-field" id="critical-threshold">
+                            </div>
+                            <div class="setting-item">
+                                <label>Max Resolution Time (hours)</label>
+                                <input type="number" value="24" class="input-field" id="max-resolution">
+                            </div>
+                            <div class="setting-item">
+                                <label>Critical Response Time (minutes)</label>
+                                <input type="number" value="30" class="input-field" id="critical-response">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="settings-actions">
+                        <button class="btn-primary" onclick="saveSettings()">💾 Save Settings</button>
+                        <button class="btn-secondary" onclick="resetSettings()">🔄 Reset to Default</button>
+                        <button class="btn-secondary" onclick="exportSettings()">📤 Export Config</button>
+                    </div>
+
+                    <!-- System Info -->
+                    <div class="system-info">
+                        <h3>📱 System Information</h3>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <span class="info-label">Version</span>
+                                <span class="info-value">1.0.0</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Last Updated</span>
+                                <span class="info-value">2026-03-24</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">API Endpoint</span>
+                                <span class="info-value">http://localhost:8000</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Database</span>
+                                <span class="info-value">SQLite</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Team Member Detail Modal -->
+    <div id="memberModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2>Team Member Profile</h2>
+                <button class="modal-close" onclick="closeMemberModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="member-profile-container">
+                    <div class="member-header">
+                        <div class="member-avatar">👤</div>
+                        <div class="member-basic-info">
+                            <h3 id="memberName">--</h3>
+                            <p id="memberRole">--</p>
+                            <p id="memberTeam">--</p>
+                        </div>
+                    </div>
+
+                    <div class="member-stats">
+                        <div class="stat-card">
+                            <span class="stat-title">Total Tickets</span>
+                            <span class="stat-number" id="memberTotalTickets">0</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-title">Resolved</span>
+                            <span class="stat-number" id="memberResolved">0</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-title">In Progress</span>
+                            <span class="stat-number" id="memberInProgress">0</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-title">Avg Resolution</span>
+                            <span class="stat-number" id="memberAvgTime">--</span>
+                        </div>
+                    </div>
+
+                    <div class="member-details">
+                        <div class="detail-section">
+                            <h4>Current Working On</h4>
+                            <div id="memberCurrentTicket" class="ticket-card">
+                                <p style="text-align:center; color:#999;">No active tickets</p>
+                            </div>
+                        </div>
+
+                        <div class="detail-section">
+                            <h4>Latest Closed Ticket</h4>
+                            <div id="memberLatestTicket" class="ticket-card">
+                                <p style="text-align:center; color:#999;">No closed tickets</p>
+                            </div>
+                        </div>
+
+                        <div class="detail-section">
+                            <h4>Assigned Tickets</h4>
+                            <table class="member-tickets-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Title</th>
+                                        <th>Priority</th>
+                                        <th>Status</th>
+                                        <th>Created</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="memberTicketsList">
+                                    <tr><td colspan="5" style="text-align:center;">Loading...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Team Detail Modal -->
+    <div id="teamModal" class="modal">
+        <div class="modal-content modal-xlarge">
+            <div class="modal-header">
+                <h2>Team Analysis & Details</h2>
+                <button class="modal-close" onclick="closeTeamModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="team-detail-container">
+                    <div class="team-overview">
+                        <div class="overview-card">
+                            <span class="overview-label">Team Name</span>
+                            <span class="overview-value" id="teamDetailName">--</span>
+                        </div>
+                        <div class="overview-card">
+                            <span class="overview-label">Members</span>
+                            <span class="overview-value" id="teamDetailMembers">0</span>
+                        </div>
+                        <div class="overview-card">
+                            <span class="overview-label">Total Tickets</span>
+                            <span class="overview-value" id="teamDetailTickets">0</span>
+                        </div>
+                        <div class="overview-card">
+                            <span class="overview-label">Success Rate</span>
+                            <span class="overview-value" id="teamDetailSuccess">0%</span>
+                        </div>
+                        <div class="overview-card">
+                            <span class="overview-label">Avg Resolution</span>
+                            <span class="overview-value" id="teamDetailAvgTime">--</span>
+                        </div>
+                    </div>
+
+                    <div class="team-members-list">
+                        <h3>Team Members</h3>
+                        <div id="teamMembersList" class="members-grid">
+                            <!-- Members will be populated here -->
+                        </div>
+                    </div>
+
+                    <div class="team-tickets-section">
+                        <h3>Team Tickets</h3>
+                        <table class="team-tickets-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Title</th>
+                                    <th>Priority</th>
+                                    <th>Status</th>
+                                    <th>Assigned To</th>
+                                    <th>Created</th>
+                                </tr>
+                            </thead>
+                            <tbody id="teamTicketsList">
+                                <tr><td colspan="6" style="text-align:center;">Loading...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Profile Modal -->
+    <div id="profileModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2>User Profile</h2>
+                <button class="modal-close" onclick="closeProfileModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="profile-container">
+                    <div class="profile-header">
+                        <div class="profile-avatar">👤</div>
+                        <div class="profile-info">
+                            <h3>Admin User</h3>
+                            <p>IT Operations Manager</p>
+                            <p style="color:#999;">admin@itsys.local</p>
+                        </div>
+                    </div>
+
+                    <div class="profile-details">
+                        <div class="detail-group">
+                            <h4>Account Information</h4>
+                            <div class="detail-row">
+                                <span class="detail-label">Name:</span>
+                                <span class="detail-value">Admin User</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Role:</span>
+                                <span class="detail-value">IT Operations Manager</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Email:</span>
+                                <span class="detail-value">admin@itsys.local</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Department:</span>
+                                <span class="detail-value">Operations</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Joined:</span>
+                                <span class="detail-value">January 15, 2025</span>
+                            </div>
+                        </div>
+
+                        <div class="detail-group">
+                            <h4>Activity Summary</h4>
+                            <div class="detail-row">
+                                <span class="detail-label">Last Login:</span>
+                                <span class="detail-value">Today at 09:45 AM</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Dashboard Views:</span>
+                                <span class="detail-value">245</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Reports Generated:</span>
+                                <span class="detail-value">32</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="profile-actions">
+                        <button class="btn-primary" onclick="editProfile()">Edit Profile</button>
+                        <button class="btn-secondary" onclick="changePassword()">Change Password</button>
+                        <button class="btn-secondary" onclick="logout()">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Overlay -->
+    <div id="modalOverlay" class="modal-overlay" onclick="closeAllModals()"></div>
+
+    <script src="app.js"></script>
+    <script src="rag.js"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "passed": [
+    "[ ] FastAPI import successful",
+    "[ ] SQLAlchemy import successful",
+    "[ ] Pydantic import successful",
+    "[ ] SLA Service import successful",
+    "[ ] Routing Service import successful",
+    "[ ] Embedding Service import successful",
+    "[ ] LLM Service import successful",
+    "[ ] Seed Data import successful",
+    "[ ] SLA calculation for critical ticket correct",
+    "[ ] SLA calculation for high ticket correct",
+    "[ ] Team SLA metrics calculation correct",
+    "[ ] Infrastructure ticket routing: 91% confidence",
+    "[ ] Database ticket routing: 55% confidence",
+    "[ ] Route ticket endpoint working",
+    "[ ] Generated 10 seed tickets",
+    "[ ] All seed tickets have required fields",
+    "[ ] Seed data covers 6 domains",
+    "[ ] Database connection successful",
+    "[ ] Using database: SQLite"
+  ],
+  "warnings": [
+    "! API endpoint test: Form data requires \"python-multipart\" to be installed. \nYou can install \"python-multipart\" with: \n\npip install python-multipart\n"
+  ],
+  "failed": [],
+  "timestamp": "2026-05-04T15:25:37.486526"
+}

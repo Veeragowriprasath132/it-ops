@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Operations Dashboard - Executive Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .header h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .stat-card .label {
+            color: #666;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .stat-card .value {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .stat-card.compliant .value {
+            color: #22c55e;
+        }
+
+        .stat-card.warning .value {
+            color: #f59e0b;
+        }
+
+        .stat-card.critical .value {
+            color: #ef4444;
+        }
+
+        .stat-card .subtext {
+            font-size: 0.85em;
+            color: #999;
+        }
+
+        .dashboard-section {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-title {
+            font-size: 1.5em;
+            color: #333;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .chart-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .chart {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .domain-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .domain-item {
+            background: #f0f4ff;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .domain-item .name {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .domain-item .count {
+            font-size: 1.5em;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .domain-item .percentage {
+            font-size: 0.85em;
+            color: #666;
+        }
+
+        .severity-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+            margin: 5px 5px 5px 0;
+        }
+
+        .severity-critical {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .severity-high {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .severity-medium {
+            background: #fef08a;
+            color: #854d0e;
+        }
+
+        .severity-low {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .compliance-bar {
+            background: #e5e7eb;
+            height: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .compliance-bar .fill {
+            height: 100%;
+            background: linear-gradient(90deg, #22c55e 0%, #84cc16 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.85em;
+            font-weight: bold;
+            transition: width 0.5s ease;
+        }
+
+        .compliance-bar.warning .fill {
+            background: linear-gradient(90deg, #f59e0b 0%, #fbbf24 100%);
+        }
+
+        .compliance-bar.critical .fill {
+            background: linear-gradient(90deg, #ef4444 0%, #f87171 100%);
+        }
+
+        .team-card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border-left: 4px solid #667eea;
+        }
+
+        .team-card .name {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .team-card .workload {
+            font-size: 1.3em;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .demo-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.05em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            margin: 10px 10px 10px 0;
+        }
+
+        .demo-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .demo-button.secondary {
+            background: #e5e7eb;
+            color: #333;
+        }
+
+        .action-bar {
+            margin: 20px 0;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .status-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .status-indicator.healthy {
+            color: #22c55e;
+        }
+
+        .status-indicator.warning {
+            color: #f59e0b;
+        }
+
+        .status-indicator.critical {
+            color: #ef4444;
+        }
+
+        .indicator-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        .status-indicator.healthy .indicator-dot {
+            background: #22c55e;
+        }
+
+        .status-indicator.warning .indicator-dot {
+            background: #f59e0b;
+        }
+
+        .status-indicator.critical .indicator-dot {
+            background: #ef4444;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .footer {
+            text-align: center;
+            color: white;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-card .icon {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            font-size: 0.95em;
+            opacity: 0.95;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard-section {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🎯 IT Operations Dashboard</h1>
+        <p>Executive Demo - SLA Compliance & Ticket Management</p>
+    </div>
+
+    <div class="container">
+        <!-- Key Metrics -->
+        <div class="stats-grid">
+            <div class="stat-card compliant">
+                <div class="label">SLA Compliance</div>
+                <div class="value">94.2%</div>
+                <div class="subtext">Overall team compliance</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="label">Active Tickets</div>
+                <div class="value" style="color: #667eea;">28</div>
+                <div class="subtext">Across all domains</div>
+            </div>
+
+            <div class="stat-card critical">
+                <div class="label">Critical Issues</div>
+                <div class="value">3</div>
+                <div class="subtext">Requiring immediate attention</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="label">Avg Resolution Time</div>
+                <div class="value" style="color: #667eea;">5.2 hrs</div>
+                <div class="subtext">Below target SLA</div>
+            </div>
+        </div>
+
+        <!-- System Status -->
+        <div class="dashboard-section">
+            <h2 class="section-title">📊 System Status</h2>
+            <div style="display: grid; gap: 15px;">
+                <div class="status-indicator healthy">
+                    <span class="indicator-dot"></span>
+                    Infrastructure: All systems operational
+                </div>
+                <div class="status-indicator healthy">
+                    <span class="indicator-dot"></span>
+                    Database: Replication in sync
+                </div>
+                <div class="status-indicator warning">
+                    <span class="indicator-dot"></span>
+                    Networking: WAN link latency 85ms (threshold: 100ms)
+                </div>
+                <div class="status-indicator healthy">
+                    <span class="indicator-dot"></span>
+                    Security: All systems patched
+                </div>
+            </div>
+        </div>
+
+        <!-- SLA Compliance -->
+        <div class="dashboard-section">
+            <h2 class="section-title">📈 SLA Compliance By Domain</h2>
+            <div class="chart-container">
+                <div class="chart">
+                    <div style="font-weight: bold; margin-bottom: 15px;">Infrastructure Team</div>
+                    <div class="compliance-bar">
+                        <div class="fill" style="width: 96%;">96% Compliant</div>
+                    </div>
+                </div>
+
+                <div class="chart">
+                    <div style="font-weight: bold; margin-bottom: 15px;">Database Team</div>
+                    <div class="compliance-bar">
+                        <div class="fill" style="width: 92%;">92% Compliant</div>
+                    </div>
+                </div>
+
+                <div class="chart">
+                    <div style="font-weight: bold; margin-bottom: 15px;">Security Team</div>
+                    <div class="compliance-bar">
+                        <div class="fill" style="width: 98%;">98% Compliant</div>
+                    </div>
+                </div>
+
+                <div class="chart">
+                    <div style="font-weight: bold; margin-bottom: 15px;">Networking Team</div>
+                    <div class="compliance-bar warning">
+                        <div class="fill" style="width: 85%;">85% Compliant</div>
+                    </div>
+                </div>
+
+                <div class="chart">
+                    <div style="font-weight: bold; margin-bottom: 15px;">Cloud Operations</div>
+                    <div class="compliance-bar">
+                        <div class="fill" style="width: 94%;">94% Compliant</div>
+                    </div>
+                </div>
+
+                <div class="chart">
+                    <div style="font-weight: bold; margin-bottom: 15px;">Performance Team</div>
+                    <div class="compliance-bar warning">
+                        <div class="fill" style="width: 88%;">88% Compliant</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ticket Distribution -->
+        <div class="dashboard-section">
+            <h2 class="section-title">🎫 Ticket Distribution</h2>
+            <div class="domain-list">
+                <div class="domain-item">
+                    <div class="name">Infrastructure</div>
+                    <div class="count">7</div>
+                    <div class="percentage">22%</div>
+                </div>
+                <div class="domain-item">
+                    <div class="name">Database</div>
+                    <div class="count">5</div>
+                    <div class="percentage">16%</div>
+                </div>
+                <div class="domain-item">
+                    <div class="name">Security</div>
+                    <div class="count">4</div>
+                    <div class="percentage">13%</div>
+                </div>
+                <div class="domain-item">
+                    <div class="name">Networking</div>
+                    <div class="count">6</div>
+                    <div class="percentage">19%</div>
+                </div>
+                <div class="domain-item">
+                    <div class="name">Cloud</div>
+                    <div class="count">4</div>
+                    <div class="percentage">13%</div>
+                </div>
+                <div class="domain-item">
+                    <div class="name">Other</div>
+                    <div class="count">5</div>
+                    <div class="percentage">17%</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Severity Distribution -->
+        <div class="dashboard-section">
+            <h2 class="section-title">⚠️ Ticket Severity</h2>
+            <div>
+                <div>
+                    <span class="severity-badge severity-critical">Critical: 3</span>
+                    <span class="severity-badge severity-high">High: 8</span>
+                    <span class="severity-badge severity-medium">Medium: 12</span>
+                    <span class="severity-badge severity-low">Low: 5</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features -->
+        <div class="dashboard-section">
+            <h2 class="section-title">✨ Key Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="icon">📊</div>
+                    <h3>SLA Tracking</h3>
+                    <p>Real-time SLA compliance monitoring with automatic escalation</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🤖</div>
+                    <h3>Intelligent Routing</h3>
+                    <p>ML-powered ticket routing to appropriate domain teams</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">💬</div>
+                    <h3>RAG AI Assistant</h3>
+                    <p>Context-aware AI for knowledge base Q&A</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">📈</div>
+                    <h3>Performance Analytics</h3>
+                    <p>Comprehensive metrics and KPI tracking</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🔐</div>
+                    <h3>Security Focused</h3>
+                    <p>Enterprise-grade security and compliance</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">⚡</div>
+                    <h3>Real-time Alerts</h3>
+                    <p>Instant notifications for critical issues</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="dashboard-section">
+            <h2 class="section-title">🚀 Get Started</h2>
+            <div class="action-bar">
+                <button class="demo-button" onclick="navigateTo('/dashboard')">View Full Dashboard</button>
+                <button class="demo-button secondary" onclick="navigateTo('/tickets')">Manage Tickets</button>
+                <button class="demo-button secondary" onclick="navigateTo('/rag')">AI Assistant</button>
+                <button class="demo-button secondary" onclick="navigateTo('/reports')">View Reports</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>IT Operations Insights Dashboard • Built for Enterprise Excellence</p>
+        <p style="font-size: 0.9em; margin-top: 10px;">Powered by Advanced Analytics, ML, and Real-time Monitoring</p>
+    </div>
+
+    <script>
+        function navigateTo(path) {
+            window.location.href = path;
+        }
+
+        // Simulate real-time updates
+        setInterval(() => {
+            // This would connect to real API endpoints
+            // For demo, just refresh compliance percentages slightly
+            const values = document.querySelectorAll('.compliance-bar .fill');
+            values.forEach(el => {
+                const currentWidth = parseFloat(el.style.width);
+                const variation = (Math.random() - 0.5) * 2; // -1 to +1
+                const newWidth = Math.max(80, Math.min(100, currentWidth + variation));
+                el.style.width = newWidth + '%';
+            });
+        }, 5000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+version: '3.8'
+
+services:
+  # Main FastAPI Application
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: it-ops-dashboard-api
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=sqlite:///./data/it_ops_demo.db
+      - ENVIRONMENT=development
+      - LOG_LEVEL=INFO
+      - VECTOR_DB_PATH=/app/data/vector_db
+      - OLLAMA_BASE_URL=http://ollama:11434
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    depends_on:
+      - ollama
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    networks:
+      - it-ops-network
+
+  # Optional: Ollama for Local LLM (GPU recommended)
+  ollama:
+    image: ollama/ollama:latest
+    container_name: it-ops-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    environment:
+      - OLLAMA_HOST=0.0.0.0:11434
+    networks:
+      - it-ops-network
+    profiles:
+      - with-ollama
+
+  # Optional: PostgreSQL for Production
+  postgres:
+    image: postgres:15-alpine
+    container_name: it-ops-postgres
+    environment:
+      - POSTGRES_USER=it_ops_admin
+      - POSTGRES_PASSWORD=SecurePassword123!
+      - POSTGRES_DB=it_ops_dashboard
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - it-ops-network
+    profiles:
+      - with-postgres
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U it_ops_admin"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Optional: Redis for Caching
+  redis:
+    image: redis:7-alpine
+    container_name: it-ops-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - it-ops-network
+    profiles:
+      - with-cache
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  ollama_data:
+  postgres_data:
+  redis_data:
+
+networks:
+  it-ops-network:
+    driver: bridge
